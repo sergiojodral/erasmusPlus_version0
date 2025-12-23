@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Move & Measure · Matemáticas + EF (2º ESO) · Reto 2–3 semanas</title>
+  <style>
+    :root{
+      --bg:#0b1020; --text:#eef2ff; --muted:#b9c2ff;
+      --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+      --accent:#7aa2ff; --ok:#39d98a; --warn:#ffce5c; --bad:#ff6b7a;
+      --radius:16px; --shadow:0 12px 30px rgba(0,0,0,.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(122,162,255,.20), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(57,217,138,.14), transparent 60%),
+        radial-gradient(800px 460px at 50% 100%, rgba(255,206,92,.10), transparent 60%),
+        var(--bg);
+      line-height:1.45;
+    }
+    .wrap{max-width:1120px; margin:0 auto; padding:18px 14px 40px}
+    header{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between;
+      padding:16px; border:1px solid var(--line); background:var(--card);
+      border-radius:var(--radius); box-shadow:var(--shadow);
+    }
+    .brand{display:flex; gap:12px; align-items:flex-start}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background:linear-gradient(135deg, rgba(122,162,255,.9), rgba(57,217,138,.85));
+      box-shadow:0 10px 22px rgba(0,0,0,.25);
+      flex:0 0 auto;
+    }
+    h1{margin:0; font-size:18px; letter-spacing:.2px}
+    .sub{margin:4px 0 0; color:var(--muted); font-size:13px}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .pill{
+      font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line); background:rgba(255,255,255,.05);
+      color:var(--muted);
+    }
+    .pill strong{color:var(--text)}
+
+    .actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; align-items:center}
+    button{
+      cursor:pointer;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:12px;
+      font-size:13px;
+    }
+    button:hover{border-color:rgba(122,162,255,.55)}
+    button.primary{
+      border-color:rgba(122,162,255,.45);
+      background:rgba(122,162,255,.18);
+    }
+    button.danger{
+      border-color:rgba(255,107,122,.45);
+      background:rgba(255,107,122,.14);
+    }
+
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+    }
+    @media (max-width: 940px){
+      header{flex-direction:column; align-items:stretch}
+      .actions{justify-content:flex-start}
+      .grid{grid-template-columns:1fr}
+    }
+    section.card{
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:14px;
+    }
+    .card h2{margin:0 0 10px; font-size:15px; letter-spacing:.2px}
+    .card h3{
+      margin:14px 0 8px;
+      font-size:13px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.8px;
+    }
+    .muted{color:var(--muted)}
+    .mini{font-size:12px; color:var(--muted)}
+
+    .form{
+      display:grid; gap:10px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      border-radius:14px;
+      padding:12px;
+    }
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:10px;}
+    @media (max-width: 640px){ .row{grid-template-columns:1fr} }
+    label{font-size:12px; color:var(--muted)}
+    input, select, textarea{
+      width:100%;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      padding:10px;
+      font-family:var(--sans);
+      font-size:13px;
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{border-color:rgba(122,162,255,.6)}
+    textarea{min-height:90px; resize:vertical}
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+    th, td{
+      padding:10px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+      font-size:13px;
+    }
+    th{
+      text-align:left;
+      color:var(--muted);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.7px;
+      background:rgba(255,255,255,.03);
+    }
+    tr:last-child td{border-bottom:none}
+    .tname{font-weight:700}
+    .tmeta{display:block; margin-top:2px; font-size:12px; color:var(--muted)}
+    .tools{
+      margin-top:10px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      font-size:12px; color:var(--muted);
+    }
+    .dot{width:8px; height:8px; border-radius:99px; background:var(--accent)}
+    .dot.g{background:var(--ok)}
+    .dot.w{background:var(--warn)}
+    .dot.r{background:var(--bad)}
+
+    .callout{
+      border:1px dashed rgba(122,162,255,.5);
+      background:rgba(122,162,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      margin-top:10px;
+    }
+
+    .printnote{
+      margin-top:10px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .hintbox{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      border-radius:14px;
+      padding:12px;
+    }
+
+    footer{
+      margin-top:14px;
+      padding:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      border-radius:var(--radius);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    @media print{
+      body{background:#fff; color:#000}
+      header, section.card, footer{box-shadow:none; background:#fff; border-color:#ddd}
+      table{border-color:#ddd}
+      th, td{border-color:#ddd}
+      .actions{display:none}
+      .pill, .badge{border-color:#ddd}
+      input, select, textarea{background:#fff; color:#000}
+      .tools{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Move & Measure · Matemáticas + Educación Física (2º ESO)</h1>
+          <p class="sub">Reto 2–3 semanas · Recoge datos, calcula porcentajes de mejora y escribe conclusiones</p>
+          <div class="pillrow">
+            <div class="pill"><strong>Duración:</strong> 2–3 semanas</div>
+            <div class="pill"><strong>Datos:</strong> pruebas físicas</div>
+            <div class="pill"><strong>Matemáticas:</strong> unidades · redondeo · % variación</div>
+            <div class="pill"><strong>Producto:</strong> evidencia + reflexión</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="button" onclick="window.print()">Guardar / Imprimir (PDF)</button>
+        <button type="button" onclick="calculateAll()">Calcular</button>
+        <button type="button" onclick="clearNumbers()">Borrar números</button>
+        <button class="danger" type="button" onclick="resetAll()">Reset total</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- IZQUIERDA -->
+      <section class="card">
+        <h2>1) Perfil del alumno/a</h2>
+        <div class="form">
+          <div class="row">
+            <div>
+              <label for="student">Nombre (o código)</label>
+              <input id="student" placeholder="Ej.: 2ESO-A_12" />
+            </div>
+            <div>
+              <label for="group">Grupo</label>
+              <select id="group">
+                <option value="">Selecciona…</option>
+                <option>2º ESO A</option>
+                <option>2º ESO B</option>
+                <option>2º ESO C</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="weeks">Duración del reto</label>
+              <select id="weeks">
+                <option>2 semanas</option>
+                <option selected>3 semanas</option>
+              </select>
+            </div>
+            <div>
+              <label for="date1">Fecha Test 1</label>
+              <input id="date1" type="date" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="date2">Fecha Test 2</label>
+              <input id="date2" type="date" />
+            </div>
+            <div style="display:none"></div><!-- mantiene el grid limpio sin el campo eliminado -->
+          </div>
+        </div>
+
+        <h3>2) Pruebas (elige las que hagáis con EF)</h3>
+        <p class="mini">
+          En esta tabla tienes <strong>muchas opciones</strong>. Rellena solo las pruebas que vayáis a usar.
+          Si una prueba no se usa, déjala en blanco o desmarca “Usar”.
+        </p>
+
+        <table aria-label="Tabla de pruebas">
+          <thead>
+            <tr>
+              <th style="width:30%">Prueba</th>
+              <th style="width:14%">Unidad</th>
+              <th style="width:16%">Test 1</th>
+              <th style="width:16%">Test 2</th>
+              <th style="width:14%">% Mejora</th>
+              <th style="width:10%">Usar</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <div class="callout">
+          <div class="badge"><span class="dot"></span><strong>Regla:</strong> % variación = (Test2 − Test1) ÷ Test1 × 100</div>
+          <div class="printnote">Consejo: rellena, pulsa <strong>Calcular</strong> y luego <strong>Guardar/Imprimir</strong>.</div>
+        </div>
+
+        <h3>3) Añadir más pruebas (opcional)</h3>
+        <div class="form">
+          <div class="row">
+            <div>
+              <label for="addTest">Selecciona una prueba</label>
+              <select id="addTest"></select>
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button type="button" onclick="addSelectedTest()">Añadir a la tabla</button>
+            </div>
+          </div>
+          <p class="mini">
+            Si ya está en la tabla, no se duplicará. Puedes marcar “Usar” solo en las que correspondan.
+          </p>
+        </div>
+      </section>
+
+      <!-- DERECHA -->
+      <section class="card">
+        <h2>Guía rápida (Mates + EF)</h2>
+
+        <div class="hintbox">
+          <div class="badge"><span class="dot g"></span><strong>EF:</strong> misma técnica y condiciones</div>
+          <ul class="mini" style="margin:8px 0 0; padding-left:18px;">
+            <li>Calentamiento antes y vuelta a la calma.</li>
+            <li>Repetir en Test 2 con condiciones similares.</li>
+            <li>Registrar unidades correctamente.</li>
+          </ul>
+
+          <div class="badge" style="margin-top:10px;"><span class="dot"></span><strong>Matemáticas:</strong> datos y sentido común</div>
+          <ul class="mini" style="margin:8px 0 0; padding-left:18px;">
+            <li>Comprueba si la mejora es razonable.</li>
+            <li>Redondea con criterio (1 decimal en % suele bastar).</li>
+            <li>Si Test1 = 0, no se puede calcular % (corrige el dato).</li>
+          </ul>
+        </div>
+
+        <h3>4) Reflexión (8–12 líneas)</h3>
+        <p class="mini">Incluye al menos <strong>2 porcentajes</strong> y explica por qué crees que pasó.</p>
+        <div class="form">
+          <label for="reflection">Mi reflexión</label>
+          <textarea id="reflection" placeholder="Ejemplo: En la carrera de 6 minutos mejoré un +9,5%. Creo que fue porque..."></textarea>
+
+          <div class="row">
+            <div>
+              <label for="goal">Próximo objetivo (1 frase)</label>
+              <input id="goal" placeholder="Ej.: Quiero alcanzar 1200 m en 6 minutos." />
+            </div>
+            <div>
+              <label for="evidence">Evidencia que adjunto</label>
+              <select id="evidence">
+                <option selected>Foto de la hoja + este PDF</option>
+                <option>Tabla de clase (datos del grupo)</option>
+                <option>Otro (indica en la reflexión)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <h3>5) Mini rúbrica (auto-check)</h3>
+        <table aria-label="Mini rúbrica">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>OK / Aún no</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>He usado unidades correctas y datos realistas.</td>
+              <td>
+                <label class="mini"><input type="checkbox"> OK</label>
+                <span class="mini"> / </span>
+                <label class="mini"><input type="checkbox"> Aún no</label>
+              </td>
+            </tr>
+            <tr>
+              <td>He calculado bien el % de variación en las pruebas usadas.</td>
+              <td>
+                <label class="mini"><input type="checkbox"> OK</label>
+                <span class="mini"> / </span>
+                <label class="mini"><input type="checkbox"> Aún no</label>
+              </td>
+            </tr>
+            <tr>
+              <td>Mi reflexión incluye al menos 2 porcentajes y una causa.</td>
+              <td>
+                <label class="mini"><input type="checkbox"> OK</label>
+                <span class="mini"> / </span>
+                <label class="mini"><input type="checkbox"> Aún no</label>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="printnote"><strong>Móvil:</strong> menú del navegador → Imprimir → Guardar como PDF.</p>
+      </section>
+    </main>
+
+    <footer>
+      <strong>Move & Measure (2º ESO)</strong> · Interdisciplinar Matemáticas + EF · Reto 2–3 semanas · Herramienta HTML para evidencias y reflexión.<br>
+      <span class="muted">Docente: Sergio Jodral (edita si quieres). Sugerencia: captura del proceso + rúbrica + PDF final como evidencia del GT Erasmus+.</span>
+    </footer>
+  </div>
+
+  <script>
+    const TEST_CATALOG = [
+      { id:'run6',  name:'Carrera 6 minutos', meta:'Distancia recorrida', unit:'m', better:'higher' },
+      { id:'run12', name:'Carrera 12 minutos (Cooper)', meta:'Distancia recorrida', unit:'m', better:'higher' },
+      { id:'shuttle', name:'Course Navette (beep test)', meta:'Nivel alcanzado', unit:'nivel', better:'higher' },
+
+      { id:'burp30', name:'Burpees en 30 s', meta:'Repeticiones', unit:'reps', better:'higher' },
+      { id:'sit1',   name:'Abdominales en 1 min', meta:'Repeticiones', unit:'reps', better:'higher' },
+      { id:'push1',  name:'Flexiones en 1 min', meta:'Repeticiones', unit:'reps', better:'higher' },
+      { id:'squat1', name:'Sentadillas en 1 min', meta:'Repeticiones', unit:'reps', better:'higher' },
+      { id:'wall',   name:'Wall sit (sentadilla isométrica)', meta:'Tiempo aguantado', unit:'s', better:'higher' },
+      { id:'plank',  name:'Plancha', meta:'Tiempo aguantado', unit:'s', better:'higher' },
+
+      { id:'jump',   name:'Salto horizontal', meta:'Mejor intento', unit:'cm', better:'higher' },
+      { id:'vert',   name:'Salto vertical', meta:'Altura', unit:'cm', better:'higher' },
+
+      { id:'sprint20', name:'Sprint 20 m', meta:'Tiempo', unit:'s', better:'lower' },
+      { id:'sprint30', name:'Sprint 30 m', meta:'Tiempo', unit:'s', better:'lower' },
+      { id:'t_test',   name:'Agilidad (T-test)', meta:'Tiempo', unit:'s', better:'lower' },
+
+      { id:'rope',   name:'Comba 1 min', meta:'Saltos', unit:'reps', better:'higher' },
+
+      { id:'hr1',    name:'Frecuencia cardiaca en reposo', meta:'Pulsaciones', unit:'ppm', better:'lower' },
+      { id:'hrrec',  name:'Recuperación 1 min post-esfuerzo', meta:'Pulsaciones', unit:'ppm', better:'lower' },
+
+      { id:'bmi',    name:'IMC (opcional)', meta:'Índice masa corporal', unit:'kg/m²', better:'lower' }
+    ];
+
+    const DEFAULT_TESTS = ['run6','jump','burp30','plank'];
+
+    function num(v){
+      const s = String(v ?? '').trim().replace(',', '.');
+      if(s==='') return NaN;
+      return Number(s);
+    }
+    function fmtPercent(x){
+      if(!isFinite(x)) return '';
+      const sign = x>0 ? '+' : '';
+      return `${sign}${x.toFixed(1)}%`;
+    }
+    function percentChange(a,b){
+      if(!isFinite(a) || !isFinite(b) || a===0) return NaN;
+      return ((b-a)/a)*100;
+    }
+    function safeId(s){ return s.replace(/[^a-z0-9_-]/gi,'_'); }
+
+    const rowsEl = document.getElementById('rows');
+    const addSelect = document.getElementById('addTest');
+
+    function buildCatalogSelect(){
+      addSelect.innerHTML = '';
+      const opt0 = document.createElement('option');
+      opt0.value = '';
+      opt0.textContent = 'Selecciona…';
+      addSelect.appendChild(opt0);
+
+      TEST_CATALOG.forEach(t=>{
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = `${t.name} · (${t.unit})`;
+        addSelect.appendChild(opt);
+      });
+    }
+
+    function hasRow(testId){
+      return !!document.querySelector(`[data-test-id="${testId}"]`);
+    }
+
+    function createRow(testId){
+      const t = TEST_CATALOG.find(x=>x.id===testId);
+      if(!t) return;
+
+      const tr = document.createElement('tr');
+      tr.dataset.testId = t.id;
+
+      const t1Id = `t1_${safeId(t.id)}`;
+      const t2Id = `t2_${safeId(t.id)}`;
+      const pcId = `pc_${safeId(t.id)}`;
+      const useId = `use_${safeId(t.id)}`;
+
+      tr.innerHTML = `
+        <td>
+          <span class="tname">${t.name}</span>
+          <span class="tmeta">${t.meta}</span>
+          <span class="mini">Mejora esperada: <strong>${t.better==='higher' ? 'más' : 'menos'}</strong></span>
+        </td>
+        <td>${t.unit}</td>
+        <td><input inputmode="decimal" id="${t1Id}" placeholder="..." /></td>
+        <td><input inputmode="decimal" id="${t2Id}" placeholder="..." /></td>
+        <td><input id="${pcId}" readonly placeholder="auto" /></td>
+        <td style="text-align:center;">
+          <input type="checkbox" id="${useId}" checked />
+          <div class="mini" style="margin-top:6px;">
+            <button type="button" onclick="removeRow('${t.id}')" style="padding:6px 10px; font-size:12px;">Quitar</button>
+          </div>
+        </td>
+      `;
+
+      rowsEl.appendChild(tr);
+
+      const t1 = document.getElementById(t1Id);
+      const t2 = document.getElementById(t2Id);
+      t1.addEventListener('change', calculateAll);
+      t2.addEventListener('change', calculateAll);
+    }
+
+    function removeRow(testId){
+      const tr = document.querySelector(`[data-test-id="${testId}"]`);
+      if(tr) tr.remove();
+      calculateAll();
+    }
+
+    function addSelectedTest(){
+      const id = addSelect.value;
+      if(!id) return;
+      if(hasRow(id)) return;
+      createRow(id);
+      addSelect.value = '';
+    }
+
+    function calculateAll(){
+      document.querySelectorAll('#rows tr').forEach(tr=>{
+        const testId = tr.dataset.testId;
+        const t = TEST_CATALOG.find(x=>x.id===testId);
+        if(!t) return;
+
+        const t1 = tr.querySelector(`#t1_${safeId(testId)}`);
+        const t2 = tr.querySelector(`#t2_${safeId(testId)}`);
+        const out = tr.querySelector(`#pc_${safeId(testId)}`);
+        const use = tr.querySelector(`#use_${safeId(testId)}`);
+
+        if(use && !use.checked){
+          out.value = '';
+          return;
+        }
+
+        const a = num(t1.value);
+        const b = num(t2.value);
+        const pc = percentChange(a,b);
+
+        // Para tests donde "menos" es mejor (tiempos/pulsaciones), mostramos mejora como positiva
+        let shown = pc;
+        if(t.better === 'lower' && isFinite(pc)) shown = -pc;
+
+        out.value = fmtPercent(shown);
+      });
+    }
+
+    function clearNumbers(){
+      document.querySelectorAll('#rows input').forEach(inp=>{
+        if(inp.type === 'checkbox') return;
+        inp.value = '';
+      });
+    }
+
+    function resetAll(){
+      if(!confirm('¿Reset TOTAL? Se borrará todo.')) return;
+
+      document.querySelectorAll('input, textarea, select').forEach(el=>{
+        if(el.id === 'weeks') return;
+        if(el.tagName === 'SELECT'){
+          el.selectedIndex = 0;
+        }else if(el.type === 'checkbox' || el.type === 'radio'){
+          el.checked = false;
+        }else{
+          el.value = '';
+        }
+      });
+
+      rowsEl.innerHTML = '';
+      DEFAULT_TESTS.forEach(createRow);
+      document.getElementById('weeks').value = '3 semanas';
+      buildCatalogSelect();
+      calculateAll();
+    }
+
+    buildCatalogSelect();
+    DEFAULT_TESTS.forEach(createRow);
+  </script>
+</body>
+</html>
